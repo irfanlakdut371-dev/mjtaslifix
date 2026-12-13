@@ -1,0 +1,929 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Maju Jaya Tani - Bibit & Solusi Tani. Toko bibit sayuran online, pesan lewat WhatsApp.">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<title>Maju Jaya Tani</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: editorial single page. Sticky header, hero with tray illustration, calculator panel, catalog grid, delivery info, footer. Cart is a side drawer, admin is a full-screen overlay. */
+:root{
+  --bg:#FAF9F6; --surface:#FFFFFF; --surface-2:#F3F1EA; --fg:#1F2933; --muted:#5B6770; --line:#E6E2D8;
+  --head:#1B4332; --primary:#1B4332; --primary-hover:#2E7D32; --on-primary:#FFFFFF; --link:#2E7D32;
+  --gold:#C59B27; --gold-text:#80610A; --gold-soft:#F7EFD6;
+  --leaf-soft:#E8F0EA; --leaf:#2E7D32; --leaf-deep:#1B4332;
+  --panel:#1B4332; --on-panel:#FFFFFF; --on-panel-muted:#B9D0C1;
+  --danger:#B3261E; --danger-soft:#FBE9E7;
+  --shadow:0 1px 2px rgba(31,41,51,.05),0 6px 18px rgba(31,41,51,.04);
+  --f-display:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --f-body:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1612; --surface:#15211B; --surface-2:#1B2A22; --fg:#E7EDE9; --muted:#9FB0A6; --line:#26372D;
+  --head:#CDE8D5; --primary:#2E7D32; --primary-hover:#3A8F3F; --link:#7CC78F;
+  --gold:#D2AA3A; --gold-text:#D8B552; --gold-soft:#2C2713; --leaf-soft:#1C3024; --leaf:#4FA866; --leaf-deep:#8FD0A2;
+  --panel:#173326; --on-panel-muted:#A9C4B2; --danger:#F2A29B; --danger-soft:#3A1F1C;
+  --shadow:0 1px 2px rgba(0,0,0,.4); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1612; --surface:#15211B; --surface-2:#1B2A22; --fg:#E7EDE9; --muted:#9FB0A6; --line:#26372D;
+  --head:#CDE8D5; --primary:#2E7D32; --primary-hover:#3A8F3F; --link:#7CC78F;
+  --gold:#D2AA3A; --gold-text:#D8B552; --gold-soft:#2C2713; --leaf-soft:#1C3024; --leaf:#4FA866; --leaf-deep:#8FD0A2;
+  --panel:#173326; --on-panel-muted:#A9C4B2; --danger:#F2A29B; --danger-soft:#3A1F1C;
+  --shadow:0 1px 2px rgba(0,0,0,.4); color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.6 var(--f-body);-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+h1,h2,h3{font-family:var(--f-display);color:var(--head);font-weight:600;margin:0;text-wrap:balance}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--link)}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-text)}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--gold)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* header */
+.site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:68px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;min-width:0}
+.logo-img{height:42px;max-width:150px;width:auto;object-fit:contain;display:block}
+.logo-mark{width:42px;height:42px;flex:none}
+.m-leaf{fill:var(--leaf)} .m-leaf2{fill:var(--leaf-deep)} .m-stem{stroke:var(--leaf-deep);stroke-width:2.4;stroke-linecap:round;fill:none} .m-gold{stroke:var(--gold);stroke-width:2.6;stroke-linecap:round;fill:none}
+.wm{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.wm b{font-family:var(--f-display);font-size:1.18rem;font-weight:700;letter-spacing:.14em;color:var(--head);white-space:nowrap}
+.wm i{font-style:normal;font-size:.6rem;font-weight:700;letter-spacing:.2em;color:var(--gold-text);white-space:nowrap}
+.nav{display:none;gap:28px}
+.nav a{font-size:.9rem;font-weight:600;color:var(--fg);text-decoration:none}
+.nav a:hover{color:var(--link)}
+.cart-btn{display:flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:.9rem;box-shadow:var(--shadow)}
+.badge{min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--primary);color:var(--on-primary);font-size:.75rem;display:inline-grid;place-items:center}
+@media(min-width:760px){.nav{display:flex}}
+@media(max-width:420px){.wm b{font-size:1rem;letter-spacing:.1em}.wm i{font-size:.54rem}.logo-img{height:36px;max-width:110px}.logo-mark{width:36px;height:36px}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid transparent;font-weight:700;font-size:.95rem;text-decoration:none;transition:background .15s,border-color .15s}
+.btn-primary{background:var(--primary);color:var(--on-primary)}
+.btn-primary:hover{background:var(--primary-hover)}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--head)}
+.btn-ghost:hover{border-color:var(--head)}
+.btn-gold{background:var(--gold);color:#1F2933}
+.btn-sm{min-height:36px;padding:0 14px;font-size:.82rem}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn-danger{background:var(--danger-soft);color:var(--danger)}
+
+/* hero */
+.hero{padding-block:44px 28px}
+.hero-grid{display:grid;gap:36px;align-items:center}
+@media(min-width:900px){.hero-grid{grid-template-columns:1.1fr .9fr;gap:64px}.hero{padding-block:72px 40px}}
+.hero h1{font-size:clamp(2.5rem,8vw,4.6rem);line-height:1.02;margin-top:18px;letter-spacing:-.01em}
+.hero h1 em{font-style:italic;color:var(--link);font-weight:500}
+.lead{margin-top:20px;max-width:52ch;color:var(--muted);font-size:1.05rem}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.facts{display:grid;gap:0;margin-top:36px;border-top:1px solid var(--line)}
+.fact{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.fact b{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text);padding-top:3px}
+.fact span{color:var(--muted)}
+.hero-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:20px;min-width:0}
+.tray-art{display:block;width:100%;height:auto}
+.t-tray{fill:var(--leaf-soft);stroke:var(--line);stroke-width:1.5} .t-cell{fill:var(--surface-2)} .t-stem{stroke:var(--leaf-deep);stroke-width:2;stroke-linecap:round;fill:none} .t-leaf{fill:var(--leaf)} .t-leaf2{fill:var(--leaf-deep)} .t-gold{stroke:var(--gold);stroke-width:2;stroke-linecap:round}
+.hero-card-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.hero-card-foot h3{font-size:1.35rem}
+.hero-card-foot small{display:block;color:var(--muted);font-size:.85rem}
+
+/* sections */
+.section{padding-block:60px;scroll-margin-top:84px}
+.sec-head{display:grid;gap:12px;margin-bottom:28px}
+.sec-head h2{font-size:clamp(1.9rem,5vw,2.7rem);line-height:1.1}
+.sec-head p{color:var(--muted);max-width:56ch}
+
+/* calculator */
+.calc{display:grid;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
+@media(min-width:860px){.calc{grid-template-columns:1.1fr .9fr}}
+.calc-form{padding:28px;display:grid;gap:20px;min-width:0}
+.calc-out{background:var(--panel);color:var(--on-panel);padding:28px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.calc-out .k{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--on-panel-muted);font-weight:700}
+.calc-big{font-family:var(--f-display);font-size:clamp(3rem,10vw,4.6rem);line-height:1;font-weight:600;font-variant-numeric:tabular-nums}
+.calc-big small{font-family:var(--f-body);font-size:1rem;font-weight:600;color:var(--on-panel-muted);margin-left:6px}
+.calc-rows{display:grid;gap:0;border-top:1px solid rgba(255,255,255,.18)}
+.calc-rows div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:.92rem;font-variant-numeric:tabular-nums}
+.calc-rows span:first-child{color:var(--on-panel-muted)}
+.calc-note{font-size:.82rem;color:var(--on-panel-muted)}
+.calc-warn{font-size:.85rem;background:rgba(197,155,39,.2);border-radius:10px;padding:10px 12px}
+.field{display:grid;gap:6px;min-width:0}
+.field>label,.lbl{font-size:.78rem;font-weight:700;letter-spacing:.04em;color:var(--muted)}
+.input,select.input,textarea.input{width:100%;min-height:46px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:16px;min-width:0}
+textarea.input{min-height:78px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:.88rem}
+.chip[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.invalid{border-color:var(--danger)!important}
+.err{color:var(--danger);font-size:.8rem;min-height:0}
+.err:empty{display:none}
+
+/* catalog */
+.filters{margin-bottom:24px}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);min-width:0}
+.ph{position:relative;aspect-ratio:4/3;background:var(--leaf-soft);display:grid;place-items:center}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph svg{width:46%;height:auto}
+.card.out .ph{filter:grayscale(1);opacity:.6}
+.pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:.7rem;font-weight:700;letter-spacing:.03em}
+.ph .pill{position:absolute;left:12px;top:12px}
+.pill.ready{background:var(--leaf-soft);color:var(--leaf-deep);border:1px solid color-mix(in srgb,var(--leaf) 30%,transparent)}
+.pill.preorder{background:var(--gold-soft);color:var(--gold-text);border:1px solid color-mix(in srgb,var(--gold) 40%,transparent)}
+.pill.habis{background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+.notice{margin:0 0 16px;padding:12px 14px;border-radius:12px;background:var(--gold-soft);color:var(--gold-text);font-size:.88rem}
+.notice code{background:var(--surface-2);padding:1px 6px;border-radius:6px;color:var(--fg)}
+.pill.bad{background:var(--danger-soft);color:var(--danger);border:1px solid color-mix(in srgb,var(--danger) 30%,transparent)}
+.card-b{display:flex;flex-direction:column;gap:10px;padding:16px;flex:1}
+.cat{font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.card h3{font-size:1.4rem;line-height:1.15}
+.var{color:var(--muted);font-size:.85rem}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.82rem;color:var(--muted)}
+.price{font-family:var(--f-display);font-size:1.7rem;font-weight:700;color:var(--head);font-variant-numeric:tabular-nums;margin-top:auto}
+.price small{font-family:var(--f-body);font-size:.8rem;font-weight:500;color:var(--muted)}
+.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--surface);overflow:hidden;width:max-content;max-width:100%}
+.step button{width:38px;height:38px;border:0;background:transparent;font-size:1.1rem;font-weight:700}
+.step input{width:56px;height:38px;border:0;text-align:center;background:transparent;font-size:16px;font-variant-numeric:tabular-nums;min-width:0;-moz-appearance:textfield}
+.step input::-webkit-outer-spin-button,.step input::-webkit-inner-spin-button{-webkit-appearance:none}
+.add-row{display:grid;gap:8px}
+
+/* info */
+.info-grid{display:grid;gap:20px}
+@media(min-width:760px){.info-grid{grid-template-columns:1fr 1fr}}
+.info{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;gap:12px;align-content:start}
+.info h3{font-size:1.5rem}
+.info .big{font-family:var(--f-display);font-size:1.9rem;font-weight:700;color:var(--head)}
+.zone-list{display:grid;gap:0;border-top:1px solid var(--line)}
+.zone-list div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.muted{color:var(--muted)}
+
+/* footer */
+.site-footer{border-top:1px solid var(--line);padding-block:36px calc(36px + env(safe-area-inset-bottom,0px));margin-top:24px}
+.foot{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center}
+.link-btn{background:none;border:0;padding:0;color:var(--muted);font-size:.82rem;text-decoration:underline}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(14,22,18,.5);z-index:45}
+.drawer{position:fixed;top:0;bottom:0;right:0;width:min(460px,100%);background:var(--bg);z-index:50;display:flex;flex-direction:column;box-shadow:-8px 0 32px rgba(0,0,0,.18)}
+.dr-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(16px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) 16px max(20px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line)}
+.dr-head h2{font-size:1.7rem}
+.dr-body{flex:1;overflow:auto;padding:20px max(20px,env(safe-area-inset-right,0px)) 20px max(20px,env(safe-area-inset-left,0px));display:grid;gap:22px;align-content:start}
+.dr-foot{border-top:1px solid var(--line);padding:16px max(20px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));display:grid;gap:12px;background:var(--surface)}
+.x{width:40px;height:40px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:1.2rem;line-height:1}
+.line{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.line b{font-weight:600}
+.line .lt{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
+.line .ctl{display:flex;align-items:center;gap:10px;grid-column:1/-1}
+.rm{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:.8rem}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);cursor:pointer}
+.opt:has(input:checked){border-color:var(--primary);box-shadow:0 0 0 1px var(--primary)}
+.opt input{margin-top:4px;accent-color:var(--leaf)}
+.opt span{display:grid;gap:2px;font-size:.9rem;min-width:0}
+.opt small{color:var(--muted)}
+.sum{display:grid;gap:6px;font-size:.92rem;font-variant-numeric:tabular-nums}
+.sum div{display:flex;justify-content:space-between;gap:12px}
+.sum .tot{font-size:1.15rem;font-weight:700;color:var(--head);padding-top:8px;border-top:1px solid var(--line)}
+.empty{padding:36px 12px;text-align:center;color:var(--muted)}
+.hint{font-size:.82rem;color:var(--muted)}
+
+/* admin */
+.admin{position:fixed;inset:0;z-index:60;overflow:auto;background:var(--bg);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.ad-top{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-block:20px}
+.brand-card{display:flex;align-items:center;gap:14px;padding:12px 18px 12px 14px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--shadow);position:relative;min-width:0}
+.brand-card::after{content:"";position:absolute;left:14px;right:18px;bottom:0;height:2px;background:var(--gold);border-radius:2px}
+.brand-card .logo-img{height:48px}.brand-card .logo-mark{width:48px;height:48px}
+.brand-card .tag{font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:760px){.metrics{grid-template-columns:repeat(4,1fr)}}
+.metric{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
+.metric .k{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.metric .v{font-family:var(--f-display);font-size:1.9rem;font-weight:700;color:var(--head);line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tabs{display:flex;gap:6px;margin:28px 0 20px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tab{background:none;border:0;border-bottom:2px solid transparent;padding:12px 16px;font-weight:700;font-size:.92rem;color:var(--muted);white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--head);border-color:var(--gold)}
+.panel-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.panel-h h2{font-size:1.7rem}
+.alist{display:grid;gap:12px;padding-bottom:48px}
+.arow{display:grid;gap:12px;grid-template-columns:repeat(2,1fr);padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;align-items:end}
+.arow .main{grid-column:1/-1;display:flex;gap:12px;align-items:center;min-width:0}
+.arow .thumb{width:48px;height:48px;border-radius:12px;background:var(--leaf-soft);overflow:hidden;flex:none;display:grid;place-items:center}
+.arow .thumb img{width:100%;height:100%;object-fit:cover}
+.arow .thumb svg{width:60%}
+.arow .main b{display:block;font-weight:700}
+.arow .acts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+@media(min-width:900px){.arow{grid-template-columns:minmax(200px,1.6fr) 110px 80px 90px 150px auto}.arow .main,.arow .acts{grid-column:auto}}
+.arow .input{min-height:40px;padding:6px 10px}
+.form-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:16px;margin-bottom:16px}
+.form-card h3{font-size:1.4rem}
+.zrow{display:grid;grid-template-columns:1fr 120px auto;gap:8px;align-items:center}
+.ord{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:10px}
+.ord-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:baseline}
+.ord ul{margin:0;padding-left:18px;font-size:.9rem;color:var(--muted)}
+.modal{position:fixed;inset:0;z-index:70;background:rgba(14,22,18,.55);display:grid;place-items:end center;overflow:auto}
+@media(min-width:700px){.modal{place-items:center}}
+.modal-card{background:var(--bg);width:min(560px,100%);max-height:100%;overflow:auto;border-radius:22px 22px 0 0;padding:24px max(20px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px));display:grid;gap:14px}
+@media(min-width:700px){.modal-card{border-radius:22px}}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--primary);color:var(--on-primary);padding:12px 20px;border-radius:999px;font-size:.9rem;font-weight:600;z-index:90;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:calc(100% - 32px);text-align:center}
+.logo-prev{display:flex;align-items:center;gap:14px;padding:14px;border:1px dashed var(--line);border-radius:14px;background:var(--surface-2)}
+.logo-prev .logo-img{height:56px;max-width:180px}.logo-prev .logo-mark{width:56px;height:56px}
+.gate{max-width:380px;margin:12vh auto 0;display:grid;gap:18px;justify-items:center;text-align:center}
+.gate form{display:grid;gap:12px;width:100%}
+</style>
+</head>
+<body>
+
+<div id="top"></div>
+<header class="site-header" id="hdr"></header>
+<main>
+  <section class="hero" id="hero"></section>
+  <section class="section" id="kalkulator"></section>
+  <section class="section" id="katalog"></section>
+  <section class="section" id="kontak"></section>
+</main>
+<footer class="site-footer" id="footer"></footer>
+<div id="drawer" hidden></div>
+<div id="admin" class="admin" hidden></div>
+<div id="modal" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- Slot logo ----------
+   Tempel data URL logo di sini (contoh: 'data:image/png;base64,....') atau unggah dari Dashboard Admin > Pengaturan > Logo.
+   Jika keduanya kosong, tampil tanda tunas bawaan. */
+var EMBEDDED_LOGO = '';
+
+/* ---------- Helpers ---------- */
+var $ = function(s, el){ return (el || document).querySelector(s); };
+var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+var rp = function(n){ return 'Rp ' + Math.round(n || 0).toLocaleString('id-ID'); };
+var num = function(n){ return Math.round(n || 0).toLocaleString('id-ID'); };
+var uid = function(p){ return p + Math.random().toString(36).slice(2, 8); };
+
+/* ---------- Data layer (satu tempat untuk diganti Supabase nanti) ---------- */
+var KEYS = {products:'mjt.products.v1', settings:'mjt.settings.v1', orders:'mjt.orders.v1', cart:'mjt.cart.v1', logo:'mjt.logo.v1'};
+function readKey(k, fb){ try{ var v = localStorage.getItem(KEYS[k]); return v ? JSON.parse(v) : fb; }catch(e){ return fb; } }
+function writeKey(k, v){ try{ localStorage.setItem(KEYS[k], JSON.stringify(v)); return true; }catch(e){ return false; } }
+
+var CATS = {cabai:'Cabai', buah:'Sayur Buah', daun:'Sayur Daun'};
+var STATUS = {ready:'Ready Siap Tanam', preorder:'Pre-Order Semai', habis:'Habis'};
+
+var DEFAULT_SETTINGS = {
+  waNumber:'081224361385',
+  pickupName:'Kebun Bibit Maju Jaya Tani',
+  pickupAddress:'Alamat lengkap titik ambil diisi dari Dashboard Admin',
+  pickupHours:'Senin–Sabtu, 07.00–16.00 WIB',
+  zones:[
+    {id:'z1', name:'Dalam desa (sampai 3 km)', fee:5000},
+    {id:'z2', name:'3–8 km', fee:10000},
+    {id:'z3', name:'8–15 km', fee:20000}
+  ],
+  sulamDefault:10, bata:14, tumbak:14, pin:'1234', showWordmark:true
+};
+function seedProducts(){ return [
+  {id:'ori212-batang', name:'Cabai Rawit Ori 212', variant:'Satuan batang', cat:'cabai', unit:'batang', pack:null, price:1800, hss:28, stock:1200, status:'ready', desc:'Bibit sehat siap tanam dengan perakaran kuat.', photo:''},
+  {id:'ori212-tray', name:'Cabai Rawit Ori 212', variant:'Paket tray (isi 72 batang)', cat:'cabai', unit:'tray', pack:72, price:115000, hss:28, stock:20, status:'ready', desc:'Satu nampan semai utuh, praktis untuk tanam luas.', photo:''},
+  {id:'cabai-keriting', name:'Cabai Keriting', variant:'Satuan batang', cat:'cabai', unit:'batang', pack:null, price:1500, hss:30, stock:600, status:'ready', desc:'', photo:''},
+  {id:'tomat', name:'Tomat', variant:'Satuan batang', cat:'buah', unit:'batang', pack:null, price:1200, hss:24, stock:400, status:'ready', desc:'', photo:''},
+  {id:'terong-ungu', name:'Terong Ungu', variant:'Satuan batang', cat:'buah', unit:'batang', pack:null, price:1200, hss:26, stock:null, status:'preorder', desc:'', photo:''},
+  {id:'timun', name:'Timun', variant:'Satuan batang', cat:'buah', unit:'batang', pack:null, price:1000, hss:12, stock:300, status:'ready', desc:'', photo:''},
+  {id:'kacang-panjang', name:'Kacang Panjang', variant:'Satuan batang', cat:'buah', unit:'batang', pack:null, price:800, hss:10, stock:null, status:'preorder', desc:'', photo:''},
+  {id:'selada', name:'Selada', variant:'Satuan batang', cat:'daun', unit:'batang', pack:null, price:700, hss:14, stock:250, status:'ready', desc:'', photo:''},
+  {id:'pakcoy', name:'Sawi Pakcoy', variant:'Satuan batang', cat:'daun', unit:'batang', pack:null, price:600, hss:14, stock:400, status:'ready', desc:'', photo:''},
+  {id:'kangkung', name:'Kangkung', variant:'Satuan batang', cat:'daun', unit:'batang', pack:null, price:500, hss:10, stock:0, status:'habis', desc:'', photo:''}
+]; }
+
+var db = {
+  products: readKey('products', null) || seedProducts(),
+  settings: Object.assign({}, DEFAULT_SETTINGS, readKey('settings', {})),
+  orders: readKey('orders', []),
+  cart: readKey('cart', []),
+  logo: readKey('logo', null)
+};
+function save(k){ var ok = writeKey(k, db[k]); if(k === 'products' || k === 'settings' || k === 'logo') pushRemote(); return ok; }
+
+/* ---------- Sinkron ke server (/api/store). Jika server tidak ada, aplikasi tetap jalan dalam mode lokal. ---------- */
+var net = {online:false, initialized:false, pin:null, sync:'', syncBad:false, reason:''};
+function localText(){
+  if(net.reason === 'api') return 'Mode lokal: file api/store.js tidak ditemukan di situs';
+  if(net.reason === 'db') return 'Mode lokal: database belum terhubung ke proyek';
+  if(net.reason === 'err') return 'Mode lokal: server bermasalah';
+  return 'Mode lokal: data hanya di browser ini';
+}
+function api(body){
+  var opt = body ? {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)} : {cache:'no-store'};
+  return fetch('/api/store', opt).then(function(r){
+    return r.json().catch(function(){ return {}; }).then(function(j){ j = j || {}; j.status = r.status; return j; });
+  });
+}
+function withTimeout(p, ms){ return Promise.race([p, new Promise(function(_, rej){ setTimeout(function(){ rej(new Error('timeout')); }, ms); })]); }
+function setSync(txt, bad){
+  net.sync = txt; net.syncBad = !!bad;
+  var b = $('#syncBadge'); if(b){ b.textContent = txt; b.className = 'pill ' + (bad ? 'bad' : 'ready'); }
+}
+function syncBadgeHTML(){
+  var txt = net.sync || (net.online ? 'Tersambung ke database' : localText());
+  var cls = net.syncBad ? 'bad' : (net.online ? 'ready' : 'preorder');
+  return '<span class="pill ' + cls + '" id="syncBadge" role="status">' + esc(txt) + '</span>';
+}
+var syncTimer = null;
+function pushRemote(now){
+  if(!net.online || !net.pin) return;
+  clearTimeout(syncTimer);
+  setSync('Menyimpan…');
+  syncTimer = setTimeout(function(){
+    api({action:'save', pin:net.pin, products:db.products, settings:db.settings, logo:db.logo || null}).then(function(j){
+      if(j.ok){ net.initialized = true; setSync('Tersimpan di server ' + new Date().toLocaleTimeString('id-ID', {hour:'2-digit', minute:'2-digit'})); }
+      else { setSync('Gagal menyimpan', true); toast('Gagal menyimpan ke server: ' + (j.error || 'coba lagi')); }
+    }).catch(function(){ setSync('Gagal menyimpan', true); toast('Tidak bisa terhubung ke server.'); });
+  }, now ? 0 : 500);
+}
+function applyRemote(j){
+  if(Array.isArray(j.products)) db.products = j.products;
+  if(j.settings) db.settings = Object.assign({}, DEFAULT_SETTINGS, j.settings, {pin:db.settings.pin});
+  db.logo = j.logo || null;
+}
+function sendOrder(order){
+  if(!net.online) return;
+  try{ fetch('/api/store', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({action:'order', order:order}), keepalive:true}).catch(function(){}); }catch(e){}
+}
+function orderList(){ return net.online ? (ui.remoteOrders || []) : db.orders; }
+function loadOrders(){
+  if(!net.online || !net.pin) return Promise.resolve();
+  return api({action:'orders', pin:net.pin}).then(function(j){
+    if(j.ok){ ui.remoteOrders = j.orders; if(ui.adminOpen && ui.adminAuth) refreshAdmin(); }
+  }).catch(function(){});
+}
+function adminLogin(v){
+  var fail = function(msg){ var e = $('#pinErr'); if(e) e.textContent = msg; var i = $('#pin'); if(i){ i.value = ''; i.focus(); } };
+  if(!net.online){
+    if(v === String(db.settings.pin)){ ui.adminAuth = true; renderAdmin(); } else fail('PIN tidak cocok. Coba lagi.');
+    return;
+  }
+  var b = $('#pinForm button[type=submit]'); if(b) b.disabled = true;
+  api({action:'login', pin:v}).then(function(j){
+    if(j.ok){ net.pin = v; ui.adminAuth = true; if(!j.initialized) pushRemote(true); renderAdmin(); loadOrders(); }
+    else { if(b) b.disabled = false; fail(j.status === 401 ? 'PIN tidak cocok. Coba lagi.' : 'Server belum siap. Coba lagi sebentar.'); }
+  }).catch(function(){ if(b) b.disabled = false; fail('Tidak bisa terhubung ke server.'); });
+}
+function changePin(pv){
+  var done = function(){ var i = $('#s-pin'); if(i) i.value = ''; var e = $('#e-pin'); if(e) e.textContent = ''; toast('PIN diperbarui'); };
+  if(!net.online){ db.settings.pin = pv; save('settings'); done(); return; }
+  api({action:'setpin', pin:net.pin, newPin:pv}).then(function(j){
+    if(j.ok){ net.pin = pv; done(); } else toast('PIN gagal diubah di server.');
+  }).catch(function(){ toast('Tidak bisa terhubung ke server.'); });
+}
+
+var ui = {
+  cartOpen:false, delivery:'pickup', zoneId:null, form:{name:'', phone:'', address:'', note:''},
+  filter:'all', pendingId:null, adminOpen:false, adminAuth:false, tab:'katalog', confirmDel:null, confirmReset:false, edit:null
+};
+var calc = {area:100, unit:'m2', spacing:'60x50', cx:60, cy:50, sulam:db.settings.sulamDefault, pid:null};
+var SPACINGS = ['50x50','60x50','60x60','70x50','70x60','80x60'];
+
+/* ---------- Small utils ---------- */
+var toastTimer;
+function toast(msg){
+  var t = $('#toast'); t.textContent = msg; t.hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.hidden = true; }, 2600);
+}
+function waNumber(){
+  var d = String(db.settings.waNumber || '').replace(/\D/g, '');
+  if(d.indexOf('0') === 0) d = '62' + d.slice(1);
+  else if(d.indexOf('8') === 0) d = '62' + d;
+  return d;
+}
+function lockScroll(){ document.documentElement.style.overflow = (ui.cartOpen || ui.adminOpen) ? 'hidden' : ''; }
+function byId(id){ return db.products.filter(function(p){ return p.id === id; })[0]; }
+function maxQty(p){ return (p.status === 'ready' && p.stock != null) ? Math.max(0, p.stock) : Infinity; }
+function readFile(file, max, type, q){
+  return new Promise(function(res, rej){
+    var fr = new FileReader(); fr.onerror = rej;
+    fr.onload = function(){
+      var img = new Image(); img.onerror = rej;
+      img.onload = function(){
+        var s = Math.min(1, max / Math.max(img.width, img.height, 1));
+        var c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(img.width * s)); c.height = Math.max(1, Math.round(img.height * s));
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        res(c.toDataURL(type, q));
+      };
+      img.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  });
+}
+
+/* ---------- Visual pieces ---------- */
+function markSVG(){
+  return '<svg class="logo-mark" viewBox="0 0 48 48" role="img" aria-label="Logo Maju Jaya Tani"><path class="m-leaf" d="M24 30C24 20 17 15 8 15C8 24 14 30 24 30Z"/><path class="m-leaf2" d="M24 26C24 16 30 10 40 10C40 20 34 26 24 26Z"/><path class="m-stem" d="M24 40V22"/><path class="m-gold" d="M10 43H38"/></svg>';
+}
+function logoHTML(){
+  var src = db.logo || EMBEDDED_LOGO;
+  return src ? '<img class="logo-img" src="' + src + '" alt="Logo Maju Jaya Tani">' : markSVG();
+}
+function wordmark(){
+  return db.settings.showWordmark ? '<span class="wm"><b>MAJU JAYA TANI</b><i>BIBIT &amp; SOLUSI TANI</i></span>' : '';
+}
+function sproutSmall(){
+  return '<svg viewBox="0 0 48 48" aria-hidden="true"><path class="m-leaf" d="M24 30C24 20 17 15 8 15C8 24 14 30 24 30Z"/><path class="m-leaf2" d="M24 26C24 16 30 10 40 10C40 20 34 26 24 26Z"/><path class="m-stem" d="M24 42V22"/></svg>';
+}
+function trayArt(){
+  var cells = '';
+  for(var r = 0; r < 3; r++) for(var c = 0; c < 6; c++){
+    var x = 36 + c * 42, y = 72 + r * 44;
+    cells += '<g transform="translate(' + x + ',' + y + ')"><rect class="t-cell" x="-17" y="-6" width="34" height="34" rx="7"/><path class="t-stem" d="M0 24V8"/><path class="t-leaf" d="M0 12C-11 12-13 1-13-4C-4-4 0 2 0 12Z"/><path class="t-leaf2" d="M0 14C9 14 13 5 13 0C5 0 0 5 0 14Z"/></g>';
+  }
+  return '<svg class="tray-art" viewBox="0 0 308 230" role="img" aria-label="Nampan semai bibit siap tanam"><rect class="t-tray" x="10" y="52" width="288" height="152" rx="18"/>' + cells + '<path class="t-gold" d="M70 218H238"/></svg>';
+}
+
+/* ---------- Header / hero / footer ---------- */
+function cartCount(){ return db.cart.reduce(function(s, c){ return s + c.qty; }, 0); }
+function renderHeader(){
+  $('#hdr').innerHTML = '<div class="wrap hdr-in"><a class="brand" href="#top" data-scroll="top" aria-label="Maju Jaya Tani, ke atas">' + logoHTML() + wordmark() + '</a>' +
+    '<nav class="nav" aria-label="Menu utama"><a href="#katalog" data-scroll="katalog">Katalog</a><a href="#kalkulator" data-scroll="kalkulator">Kalkulator</a><a href="#kontak" data-scroll="kontak">Ambil &amp; Antar</a></nav>' +
+    '<button class="cart-btn" data-act="open-cart" aria-label="Buka keranjang">Keranjang <span class="badge">' + cartCount() + '</span></button></div>';
+}
+function heroProduct(){ return byId('ori212-batang') || db.products[0]; }
+function renderHero(){
+  var p = heroProduct();
+  var foot = p ? '<div class="hero-card-foot"><div><h3>' + esc(p.name) + '</h3><small>Mulai dari ' + rp(p.price) + ' / ' + esc(p.unit) + (p.hss ? ' · umur semai ' + p.hss + ' HSS' : '') + '</small></div>' +
+    '<span class="pill ' + p.status + '">' + STATUS[p.status] + '</span></div>' : '';
+  $('#hero').innerHTML = '<div class="wrap hero-grid"><div>' +
+    '<div class="eyebrow">Bibit siap tanam</div>' +
+    '<h1>Cabai rawit <em>Ori 212</em> yang tumbuh kuat sejak semai.</h1>' +
+    '<p class="lead">Bibit sehat siap tanam dengan perakaran kuat dan umur semai yang dijaga. Hitung kebutuhan lahan Anda, lalu pesan langsung lewat WhatsApp.</p>' +
+    '<div class="cta-row"><a class="btn btn-primary" href="#katalog" data-scroll="katalog">Lihat katalog</a><a class="btn btn-ghost" href="#kalkulator" data-scroll="kalkulator">Hitung kebutuhan bibit</a></div>' +
+    '<div class="facts"><div class="fact"><b>Siap tanam</b><span>Bibit sudah melewati masa semai awal.</span></div><div class="fact"><b>Perakaran kuat</b><span>Akar tumbuh penuh di media semai.</span></div><div class="fact"><b>Umur terkontrol</b><span>HSS tercantum di setiap produk.</span></div></div>' +
+    '</div><div class="hero-card">' + trayArt() + foot + '</div></div>';
+}
+function renderFooter(){
+  var s = db.settings;
+  $('#footer').innerHTML = '<div class="wrap foot"><div><b style="font-family:var(--f-display);font-size:1.2rem;letter-spacing:.12em;color:var(--head)">MAJU JAYA TANI</b><div class="hint">Bibit &amp; Solusi Tani · WhatsApp ' + esc(s.waNumber) + '</div></div>' +
+    '<button class="link-btn" data-act="open-admin">Masuk Admin</button></div>';
+}
+
+/* ---------- Calculator ---------- */
+function batangProducts(){ return db.products.filter(function(p){ return !p.pack && p.status !== 'habis'; }); }
+function calcResult(){
+  var s = db.settings;
+  var f = calc.unit === 'm2' ? 1 : (calc.unit === 'bata' ? s.bata : s.tumbak);
+  var area = (+calc.area || 0) * f;
+  var cx, cy;
+  if(calc.spacing === 'custom'){ cx = +calc.cx; cy = +calc.cy; }
+  else { var a = calc.spacing.split('x'); cx = +a[0]; cy = +a[1]; }
+  if(!(area > 0) || !(cx > 0) || !(cy > 0)) return null;
+  var base = Math.floor(area / ((cx * cy) / 10000));
+  var extra = Math.ceil(base * calc.sulam / 100);
+  var total = base + extra;
+  var p = byId(calc.pid);
+  var tray = p ? db.products.filter(function(x){ return x.pack && x.name === p.name && x.status !== 'habis'; })[0] : null;
+  return {area:area, base:base, extra:extra, total:total, p:p, tray:tray};
+}
+function calcOutHTML(){
+  var r = calcResult();
+  if(!r) return '<div class="k">Kebutuhan bibit</div><p>Isi luas lahan dan jarak tanam untuk melihat hasil.</p>';
+  var cost = r.p ? r.total * r.p.price : 0;
+  var warn = '';
+  if(r.p){
+    var mq = maxQty(r.p);
+    if(r.total > mq) warn = '<div class="calc-warn">Stok ' + esc(r.p.name) + ' saat ini ' + num(mq) + ' batang. Sisanya bisa dipesan lewat WhatsApp setelah stok bertambah.</div>';
+    else if(r.p.status === 'preorder') warn = '<div class="calc-warn">Produk ini Pre-Order Semai, bibit disiapkan setelah pesanan masuk.</div>';
+  }
+  var trayRow = r.tray ? '<div><span>Setara paket tray</span><span>' + Math.ceil(r.total / r.tray.pack) + ' tray (isi ' + r.tray.pack + ')</span></div>' : '';
+  return '<div class="k">Kebutuhan bibit</div><div class="calc-big">' + num(r.total) + '<small>batang</small></div>' +
+    '<div class="calc-rows"><div><span>Luas lahan</span><span>' + num(r.area) + ' m²</span></div><div><span>Tanaman terpasang</span><span>' + num(r.base) + '</span></div><div><span>Cadangan sulam (' + calc.sulam + '%)</span><span>+' + num(r.extra) + '</span></div>' + trayRow +
+    '<div><span>Estimasi harga</span><span>' + (r.p ? rp(cost) : '-') + '</span></div></div>' + warn +
+    '<button class="btn btn-gold" data-act="calc-add"' + (r.p ? '' : ' disabled') + '>Masukkan ke keranjang</button>' +
+    '<p class="calc-note">Hitungan: 1 bata = ' + db.settings.bata + ' m², 1 tumbak = ' + db.settings.tumbak + ' m². Hasil berupa perkiraan.</p>';
+}
+function renderCalc(){
+  var opts = batangProducts();
+  if(!byId(calc.pid) || byId(calc.pid).pack || byId(calc.pid).status === 'habis') calc.pid = opts[0] ? opts[0].id : null;
+  var spOpts = SPACINGS.map(function(s){ return '<option value="' + s + '"' + (calc.spacing === s ? ' selected' : '') + '>' + s.replace('x', ' × ') + ' cm</option>'; }).join('') + '<option value="custom"' + (calc.spacing === 'custom' ? ' selected' : '') + '>Atur sendiri</option>';
+  var pOpts = opts.map(function(p){ return '<option value="' + esc(p.id) + '"' + (calc.pid === p.id ? ' selected' : '') + '>' + esc(p.name) + '</option>'; }).join('');
+  var chips = [0, 5, 10].map(function(v){ return '<button type="button" class="chip" data-act="sulam" data-v="' + v + '" aria-pressed="' + (calc.sulam === v) + '">+' + v + '%</button>'; }).join('');
+  $('#kalkulator').innerHTML = '<div class="wrap"><div class="sec-head"><div class="eyebrow">Kalkulator</div><h2>Berapa bibit yang Anda perlukan?</h2><p>Masukkan luas lahan dan jarak tanam. Kami hitung jumlah bibit beserta cadangan untuk sulam.</p></div>' +
+    '<div class="calc"><div class="calc-form">' +
+      '<div class="row2"><div class="field"><label for="c-area">Luas lahan</label><input class="input" id="c-area" type="number" inputmode="decimal" min="0" step="any" value="' + esc(calc.area) + '"></div>' +
+      '<div class="field"><label for="c-unit">Satuan</label><select class="input" id="c-unit"><option value="m2"' + (calc.unit === 'm2' ? ' selected' : '') + '>m²</option><option value="bata"' + (calc.unit === 'bata' ? ' selected' : '') + '>Bata</option><option value="tumbak"' + (calc.unit === 'tumbak' ? ' selected' : '') + '>Tumbak</option></select></div></div>' +
+      '<div class="field"><label for="c-spacing">Jarak tanam (antar baris × dalam baris)</label><select class="input" id="c-spacing">' + spOpts + '</select></div>' +
+      '<div class="row2" id="c-custom"' + (calc.spacing === 'custom' ? '' : ' hidden') + '><div class="field"><label for="c-cx">Antar baris (cm)</label><input class="input" id="c-cx" type="number" inputmode="numeric" min="5" value="' + esc(calc.cx) + '"></div><div class="field"><label for="c-cy">Dalam baris (cm)</label><input class="input" id="c-cy" type="number" inputmode="numeric" min="5" value="' + esc(calc.cy) + '"></div></div>' +
+      '<div class="field"><span class="lbl">Cadangan sulam</span><div class="chips" id="c-sulam">' + chips + '</div></div>' +
+      '<div class="field"><label for="c-prod">Jenis bibit</label><select class="input" id="c-prod">' + (pOpts || '<option value="">Belum ada bibit tersedia</option>') + '</select></div>' +
+    '</div><div class="calc-out" id="calcOut">' + calcOutHTML() + '</div></div></div>';
+}
+function updateCalcOut(){ $('#calcOut').innerHTML = calcOutHTML(); }
+
+/* ---------- Catalog ---------- */
+function renderCatalog(){
+  var fl = [['all', 'Semua']].concat(Object.keys(CATS).map(function(k){ return [k, CATS[k]]; }));
+  var chips = fl.map(function(f){ return '<button class="chip" data-act="filter" data-v="' + f[0] + '" aria-pressed="' + (ui.filter === f[0]) + '">' + f[1] + '</button>'; }).join('');
+  var list = db.products.filter(function(p){ return ui.filter === 'all' || p.cat === ui.filter; });
+  var cards = list.map(function(p){
+    var out = p.status === 'habis';
+    var step = p.pack ? 1 : 10;
+    var ph = p.photo ? '<img src="' + p.photo + '" alt="' + esc(p.name) + '" loading="lazy">' : sproutSmall();
+    var meta = (p.hss ? '<span>Umur semai ' + p.hss + ' HSS</span>' : '') + (p.stock != null && !out ? '<span>Stok ' + num(p.stock) + '</span>' : '');
+    return '<article class="card' + (out ? ' out' : '') + '"><div class="ph">' + ph + '<span class="pill ' + p.status + '">' + STATUS[p.status] + '</span></div>' +
+      '<div class="card-b"><div class="cat">' + esc(CATS[p.cat] || '') + '</div><h3>' + esc(p.name) + '</h3><div class="var">' + esc(p.variant) + '</div>' +
+      (p.desc ? '<p class="hint">' + esc(p.desc) + '</p>' : '') + '<div class="meta">' + meta + '</div>' +
+      '<div class="price">' + rp(p.price) + ' <small>/ ' + esc(p.unit) + '</small></div>' +
+      '<div class="add-row"><div class="step"><button type="button" data-act="cstep" data-id="' + esc(p.id) + '" data-d="-' + step + '" aria-label="Kurangi">−</button><input id="q-' + esc(p.id) + '" type="number" inputmode="numeric" min="1" value="' + (p.pack ? 1 : 10) + '" aria-label="Jumlah ' + esc(p.name) + '"><button type="button" data-act="cstep" data-id="' + esc(p.id) + '" data-d="' + step + '" aria-label="Tambah">+</button></div>' +
+      '<button class="btn btn-primary" data-act="add" data-id="' + esc(p.id) + '"' + (out ? ' disabled' : '') + '>' + (out ? 'Habis' : (p.status === 'preorder' ? 'Pre-Order' : 'Tambah ke keranjang')) + '</button></div></div></article>';
+  }).join('');
+  $('#katalog').innerHTML = '<div class="wrap"><div class="sec-head"><div class="eyebrow">Katalog</div><h2>Bibit pilihan, siap dipindah ke lahan.</h2><p>Status ketersediaan dan umur semai (HSS, hari setelah semai) tercantum jelas pada setiap bibit.</p></div>' +
+    '<div class="chips filters">' + chips + '</div><div class="grid">' + (cards || '<p class="muted">Belum ada produk di kategori ini.</p>') + '</div></div>';
+}
+function renderInfo(){
+  var s = db.settings;
+  var zones = s.zones.map(function(z){ return '<div><span>' + esc(z.name) + '</span><b>' + rp(z.fee) + '</b></div>'; }).join('');
+  $('#kontak').innerHTML = '<div class="wrap"><div class="sec-head"><div class="eyebrow">Ambil &amp; Antar</div><h2>Dua cara menerima bibit.</h2></div><div class="info-grid">' +
+    '<div class="info"><h3>Ambil sendiri</h3><div class="big">Gratis</div><p><b>' + esc(s.pickupName) + '</b><br>' + esc(s.pickupAddress) + '</p><p class="muted">Jam layanan: ' + esc(s.pickupHours) + '</p></div>' +
+    '<div class="info"><h3>Diantar penjual</h3><p class="muted">Ongkir mengikuti area atau jarak pengantaran.</p><div class="zone-list">' + (zones || '<div><span>Belum ada tarif</span></div>') + '</div></div></div></div>';
+}
+
+/* ---------- Cart ---------- */
+function cartLines(){
+  return db.cart.map(function(c){ var p = byId(c.id); return p ? {p:p, qty:c.qty} : null; }).filter(Boolean);
+}
+function totals(){
+  var lines = cartLines();
+  var subtotal = lines.reduce(function(s, l){ return s + l.p.price * l.qty; }, 0);
+  var zone = null, ship = 0;
+  if(ui.delivery === 'deliver'){
+    zone = db.settings.zones.filter(function(z){ return z.id === ui.zoneId; })[0] || db.settings.zones[0] || null;
+    ship = zone ? zone.fee : 0;
+  }
+  return {lines:lines, subtotal:subtotal, ship:ship, zone:zone, total:subtotal + ship};
+}
+function addToCart(id, qty){
+  var p = byId(id); if(!p || p.status === 'habis') return toast('Bibit ini sedang habis.');
+  qty = Math.max(1, Math.floor(+qty || 1));
+  var cur = db.cart.filter(function(c){ return c.id === id; })[0];
+  var mq = maxQty(p), want = (cur ? cur.qty : 0) + qty, capped = false;
+  if(want > mq){ want = mq; capped = true; }
+  if(want < 1) return toast('Stok ' + p.name + ' belum tersedia.');
+  if(cur) cur.qty = want; else db.cart.push({id:id, qty:want});
+  ui.pendingId = null; save('cart'); renderHeader();
+  if(ui.cartOpen) renderCart();
+  toast(capped ? 'Jumlah disesuaikan dengan stok: ' + num(want) : p.name + ' masuk keranjang');
+}
+function setQty(id, qty){
+  var cur = db.cart.filter(function(c){ return c.id === id; })[0]; var p = byId(id); if(!cur || !p) return;
+  qty = Math.floor(+qty || 0);
+  if(qty < 1){ db.cart = db.cart.filter(function(c){ return c.id !== id; }); }
+  else { cur.qty = Math.min(qty, maxQty(p)); }
+  ui.pendingId = null; save('cart'); renderHeader(); renderCart();
+}
+function makeOrderId(){
+  var d = new Date(), pad = function(n){ return String(n).padStart(2, '0'); };
+  var day = String(d.getFullYear()).slice(2) + pad(d.getMonth() + 1) + pad(d.getDate());
+  var rnd = (Math.random().toString(36) + '0000').slice(2, 6).toUpperCase();
+  return 'MJT-' + day + '-' + rnd;
+}
+function buildOrder(){
+  var t = totals(), f = ui.form, errors = {};
+  if(!t.lines.length) errors.cart = 'Keranjang masih kosong.';
+  if(!f.name.trim()) errors.name = 'Nama wajib diisi.';
+  if(f.phone.replace(/\D/g, '').length < 9) errors.phone = 'Isi nomor WhatsApp yang aktif.';
+  if(ui.delivery === 'deliver' && !f.address.trim()) errors.address = 'Alamat pengantaran wajib diisi.';
+  if(!ui.pendingId) ui.pendingId = makeOrderId();
+  var s = db.settings;
+  var method = ui.delivery === 'pickup' ? 'Ambil sendiri di ' + s.pickupName : 'Diantar penjual' + (t.zone ? ' (' + t.zone.name + ')' : '');
+  var items = t.lines.map(function(l){ return {id:l.p.id, name:l.p.name, variant:l.p.variant, unit:l.p.unit, qty:l.qty, price:l.p.price, status:l.p.status}; });
+  var order = {id:ui.pendingId, createdAt:new Date().toISOString(), status:'draft', customer:{name:f.name.trim(), phone:f.phone.trim(), address:f.address.trim(), note:f.note.trim()},
+    delivery:{method:ui.delivery, zone:t.zone ? t.zone.name : null, fee:t.ship}, items:items, subtotal:t.subtotal, total:t.total};
+  var msg = '*Pesanan Bibit – Maju Jaya Tani*\nNo. pesanan: ' + order.id + '\n\nNama: ' + order.customer.name + '\nWhatsApp: ' + order.customer.phone + '\nPengiriman: ' + method +
+    (order.customer.address ? '\nAlamat/Kecamatan: ' + order.customer.address : '') + (order.customer.note ? '\nCatatan/Rencana tanam: ' + order.customer.note : '') + '\n\n*Rincian*\n' +
+    items.map(function(i, n){ return (n + 1) + '. ' + i.name + ' (' + i.variant + ')' + (i.status === 'preorder' ? ' [Pre-Order]' : '') + '\n    ' + num(i.qty) + ' ' + i.unit + ' x ' + rp(i.price) + ' = ' + rp(i.qty * i.price); }).join('\n') +
+    '\n\nSubtotal: ' + rp(t.subtotal) + '\nOngkir: ' + (t.ship ? rp(t.ship) : 'Rp 0') + '\n*Total: ' + rp(t.total) + '*\n\nTerima kasih.';
+  return {errors:errors, order:order, href:'https://wa.me/' + waNumber() + '?text=' + encodeURIComponent(msg)};
+}
+function renderCart(){
+  var dr = $('#drawer');
+  if(!ui.cartOpen){ dr.hidden = true; dr.innerHTML = ''; lockScroll(); return; }
+  var s = db.settings, t = totals();
+  if(!ui.zoneId && s.zones[0]) ui.zoneId = s.zones[0].id;
+  var lines = t.lines.map(function(l){
+    return '<div class="line"><div><b>' + esc(l.p.name) + '</b><div class="hint">' + esc(l.p.variant) + ' · ' + rp(l.p.price) + (l.p.status === 'preorder' ? ' · Pre-Order' : '') + '</div></div><div class="lt">' + rp(l.p.price * l.qty) + '</div>' +
+      '<div class="ctl"><div class="step"><button type="button" data-act="qty" data-id="' + esc(l.p.id) + '" data-d="-1" aria-label="Kurangi">−</button><input id="cq-' + esc(l.p.id) + '" data-qty="' + esc(l.p.id) + '" type="number" inputmode="numeric" min="0" value="' + l.qty + '" aria-label="Jumlah"><button type="button" data-act="qty" data-id="' + esc(l.p.id) + '" data-d="1" aria-label="Tambah">+</button></div><button class="rm" data-act="rm" data-id="' + esc(l.p.id) + '">Hapus</button></div></div>';
+  }).join('');
+  var zoneSel = s.zones.map(function(z){ return '<option value="' + esc(z.id) + '"' + (ui.zoneId === z.id ? ' selected' : '') + '>' + esc(z.name) + ' · ' + rp(z.fee) + '</option>'; }).join('');
+  var f = ui.form;
+  var body = t.lines.length ? '<div>' + lines + '</div>' +
+    '<fieldset style="border:0;padding:0;margin:0;display:grid;gap:10px"><legend class="lbl" style="padding:0 0 8px">Metode pengiriman</legend>' +
+      '<label class="opt"><input type="radio" name="delivery" value="pickup"' + (ui.delivery === 'pickup' ? ' checked' : '') + '><span><b>Ambil sendiri · Gratis</b><small>' + esc(s.pickupName) + '</small><small>' + esc(s.pickupAddress) + '</small><small>' + esc(s.pickupHours) + '</small></span></label>' +
+      '<label class="opt"><input type="radio" name="delivery" value="deliver"' + (ui.delivery === 'deliver' ? ' checked' : '') + '><span><b>Diantar penjual / kurir lokal</b><small>Ongkir mengikuti area pengantaran.</small></span></label>' +
+      (ui.delivery === 'deliver' ? '<div class="field"><label for="f-zone">Area pengantaran</label><select class="input" id="f-zone">' + zoneSel + '</select></div>' : '') +
+    '</fieldset>' +
+    '<div style="display:grid;gap:14px"><div class="field"><label for="f-name">Nama</label><input class="input" id="f-name" data-f="name" autocomplete="name" value="' + esc(f.name) + '"><div class="err" id="e-name"></div></div>' +
+      '<div class="field"><label for="f-phone">No. WhatsApp</label><input class="input" id="f-phone" data-f="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" value="' + esc(f.phone) + '"><div class="err" id="e-phone"></div></div>' +
+      '<div class="field"><label for="f-address">Alamat / Kecamatan' + (ui.delivery === 'pickup' ? ' (opsional)' : '') + '</label><textarea class="input" id="f-address" data-f="address" autocomplete="street-address">' + esc(f.address) + '</textarea><div class="err" id="e-address"></div></div>' +
+      '<div class="field"><label for="f-note">Catatan / rencana tanam</label><textarea class="input" id="f-note" data-f="note" placeholder="Contoh: tanam 2 bata, mulai minggu depan">' + esc(f.note) + '</textarea></div></div>'
+    : '<div class="empty"><p>Keranjang masih kosong.</p><p class="hint">Pilih bibit dari katalog atau hitung dulu di kalkulator.</p></div>';
+  var foot = t.lines.length ? '<div class="sum"><div><span>Subtotal</span><span>' + rp(t.subtotal) + '</span></div><div><span>Ongkir</span><span>' + (t.ship ? rp(t.ship) : 'Rp 0') + '</span></div><div class="tot"><span>Total</span><span>' + rp(t.total) + '</span></div></div>' +
+    '<div class="err" id="e-cart"></div><a class="btn btn-primary" id="waBtn" href="#" target="_blank" rel="noopener noreferrer">Pesan via WhatsApp</a><p class="hint">Pesanan disusun otomatis dan dikirim ke WhatsApp penjual. Pembayaran dan jadwal diatur lewat chat.</p>' : '';
+  dr.hidden = false;
+  dr.innerHTML = '<div class="scrim" data-act="close-cart"></div><aside class="drawer" role="dialog" aria-label="Keranjang"><div class="dr-head"><h2>Keranjang</h2><button class="x" data-act="close-cart" aria-label="Tutup">×</button></div><div class="dr-body">' + body + '</div>' + (foot ? '<div class="dr-foot">' + foot + '</div>' : '') + '</aside>';
+  lockScroll();
+  if(t.lines.length) updateWaLink();
+}
+function updateWaLink(){ var b = $('#waBtn'); if(b) b.href = buildOrder().href; }
+function showErrors(errs){
+  ['name', 'phone', 'address'].forEach(function(k){
+    var e = $('#e-' + k), i = $('#f-' + k);
+    if(e) e.textContent = errs[k] || ''; if(i) i.classList.toggle('invalid', !!errs[k]);
+  });
+  var c = $('#e-cart'); if(c) c.textContent = errs.cart || '';
+  var first = ['name', 'phone', 'address'].filter(function(k){ return errs[k]; })[0];
+  if(first){ var el = $('#f-' + first); if(el) el.focus(); }
+}
+function saveDraft(order){
+  var i = db.orders.map(function(o){ return o.id; }).indexOf(order.id);
+  if(i >= 0){ order.status = db.orders[i].status; db.orders[i] = order; } else db.orders.unshift(order);
+  save('orders');
+}
+
+/* ---------- Admin ---------- */
+function metric(k, v){ return '<div class="metric"><div class="k">' + k + '</div><div class="v">' + v + '</div></div>'; }
+function brandCard(sub){
+  return '<div class="brand-card">' + logoHTML() + '<div>' + (db.settings.showWordmark ? '<div class="wm"><b>MAJU JAYA TANI</b><i>BIBIT &amp; SOLUSI TANI</i></div>' : '') + '<div class="tag">' + sub + '</div></div></div>';
+}
+function renderAdmin(){
+  var el = $('#admin');
+  if(!ui.adminOpen){ el.hidden = true; el.innerHTML = ''; lockScroll(); return; }
+  el.hidden = false; lockScroll();
+  if(!ui.adminAuth){
+    el.innerHTML = '<div class="wrap"><div class="gate">' + brandCard('Dashboard Admin') + '<form id="pinForm"><div class="field"><label for="pin">PIN admin</label><input class="input" id="pin" type="password" inputmode="numeric" autocomplete="off" aria-describedby="pinErr"><div class="err" id="pinErr"></div></div><button class="btn btn-primary" type="submit">Masuk</button><button class="btn btn-ghost" type="button" data-act="close-admin">Kembali ke toko</button></form></div></div>';
+    var p = $('#pin'); if(p) p.focus();
+    return;
+  }
+  var ps = db.products, ready = ps.filter(function(p){ return p.status === 'ready'; }).length;
+  var val = ps.filter(function(p){ return p.status !== 'habis'; }).reduce(function(s, p){ return s + p.price * (p.stock || 0); }, 0);
+  var tabs = [['katalog', 'Katalog & Stok'], ['toko', 'Toko & Pengiriman'], ['pesanan', 'Draft Pesanan (' + orderList().length + ')']].map(function(t){ return '<button class="tab" role="tab" data-act="tab" data-v="' + t[0] + '" aria-selected="' + (ui.tab === t[0]) + '">' + t[1] + '</button>'; }).join('');
+  el.innerHTML = '<div class="wrap"><div class="ad-top">' + brandCard('Dashboard Admin') + '<div class="chips">' + syncBadgeHTML() + '<button class="btn btn-ghost btn-sm" data-act="close-admin">Lihat toko</button><button class="btn btn-ghost btn-sm" data-act="lock-admin">Kunci</button></div></div>' +
+    (net.online ? '' : '<div class="notice"><b>Data belum tersimpan di server.</b> ' + esc(localText().replace('Mode lokal: ', '')) + '. Perubahan di sini hanya terlihat di browser ini. </div><div class="notice"><button class="btn btn-sm btn-ghost" data-act="diag">Periksa sambungan</button> <span id="diagOut" role="status"></span></div>') + '<div class="metrics">' + metric('Total produk', ps.length) + metric('Produk ready', ready) + metric('Estimasi nilai katalog', rp(val)) + metric('Draft pesanan', orderList().length) + '</div>' +
+    '<div class="tabs" role="tablist">' + tabs + '</div><div id="adPanel">' + adminPanel() + '</div></div>';
+}
+function adminPanel(){ return ui.tab === 'katalog' ? panelCatalog() : (ui.tab === 'toko' ? panelStore() : panelOrders()); }
+function refreshAdmin(){ renderAdmin(); }
+function panelCatalog(){
+  var rows = db.products.map(function(p){
+    var id = esc(p.id);
+    var th = p.photo ? '<img src="' + p.photo + '" alt="">' : sproutSmall();
+    var so = Object.keys(STATUS).map(function(k){ return '<option value="' + k + '"' + (p.status === k ? ' selected' : '') + '>' + STATUS[k] + '</option>'; }).join('');
+    var acts = ui.confirmDel === p.id ? '<span class="hint">Hapus produk ini?</span><button class="btn btn-sm btn-danger" data-act="del-yes" data-id="' + id + '">Ya, hapus</button><button class="btn btn-sm btn-ghost" data-act="del-no">Batal</button>'
+      : '<button class="btn btn-sm btn-ghost" data-act="edit" data-id="' + id + '">Edit</button><button class="btn btn-sm btn-ghost" data-act="del" data-id="' + id + '">Hapus</button>';
+    return '<div class="arow"><div class="main"><div class="thumb">' + th + '</div><div style="min-width:0"><b>' + esc(p.name) + '</b><span class="hint">' + esc(p.variant) + ' · ' + esc(CATS[p.cat] || '') + '</span></div></div>' +
+      '<div class="field"><label for="ap-' + id + '">Harga (Rp)</label><input class="input" id="ap-' + id + '" data-pf="price" data-id="' + id + '" type="number" inputmode="numeric" min="0" value="' + p.price + '"></div>' +
+      '<div class="field"><label for="ah-' + id + '">HSS</label><input class="input" id="ah-' + id + '" data-pf="hss" data-id="' + id + '" type="number" inputmode="numeric" min="0" value="' + (p.hss == null ? '' : p.hss) + '"></div>' +
+      '<div class="field"><label for="as-' + id + '">Stok</label><input class="input" id="as-' + id + '" data-pf="stock" data-id="' + id + '" type="number" inputmode="numeric" min="0" placeholder="∞" value="' + (p.stock == null ? '' : p.stock) + '"></div>' +
+      '<div class="field"><label for="at-' + id + '">Status</label><select class="input" id="at-' + id + '" data-pf="status" data-id="' + id + '">' + so + '</select></div>' +
+      '<div class="acts">' + acts + '</div></div>';
+  }).join('');
+  return '<div class="panel-h"><h2>Katalog &amp; stok</h2><button class="btn btn-primary btn-sm" data-act="add-product">Tambah produk</button></div><div class="alist">' + (rows || '<p class="muted">Belum ada produk.</p>') + '</div><p class="hint" style="margin-top:-32px;padding-bottom:40px">Stok kosong berarti tidak dibatasi. Jumlah di keranjang dibatasi stok hanya untuk status Ready.</p>';
+}
+function panelStore(){
+  var s = db.settings;
+  var zones = s.zones.map(function(z){ return '<div class="zrow"><input class="input" id="zn-' + esc(z.id) + '" data-zf="name" data-id="' + esc(z.id) + '" value="' + esc(z.name) + '" aria-label="Nama area"><input class="input" id="zf-' + esc(z.id) + '" data-zf="fee" data-id="' + esc(z.id) + '" type="number" inputmode="numeric" min="0" value="' + z.fee + '" aria-label="Ongkir"><button class="btn btn-sm btn-ghost" data-act="zone-del" data-id="' + esc(z.id) + '">Hapus</button></div>'; }).join('');
+  var sul = [0, 5, 10].map(function(v){ return '<option value="' + v + '"' + (s.sulamDefault === v ? ' selected' : '') + '>+' + v + '%</option>'; }).join('');
+  var logoSrc = db.logo || EMBEDDED_LOGO;
+  return '<div class="panel-h"><h2>Toko &amp; pengiriman</h2></div>' +
+    '<div class="form-card"><h3>WhatsApp pesanan</h3><div class="field"><label for="s-wa">Nomor WhatsApp admin</label><input class="input" id="s-wa" data-set="waNumber" inputmode="tel" value="' + esc(s.waNumber) + '"><span class="hint">Format 08… atau 62…. Pesanan pembeli dikirim ke nomor ini.</span></div></div>' +
+    '<div class="form-card"><h3>Titik ambil sendiri</h3><div class="field"><label for="s-pn">Nama lokasi</label><input class="input" id="s-pn" data-set="pickupName" value="' + esc(s.pickupName) + '"></div><div class="field"><label for="s-pa">Alamat</label><textarea class="input" id="s-pa" data-set="pickupAddress">' + esc(s.pickupAddress) + '</textarea></div><div class="field"><label for="s-ph">Jam layanan</label><input class="input" id="s-ph" data-set="pickupHours" value="' + esc(s.pickupHours) + '"></div></div>' +
+    '<div class="form-card"><h3>Ongkir antar penjual</h3><div style="display:grid;gap:8px">' + (zones || '<p class="muted">Belum ada area.</p>') + '</div><div><button class="btn btn-sm btn-ghost" data-act="zone-add">Tambah area</button></div></div>' +
+    '<div class="form-card"><h3>Kalkulator</h3><div class="row2"><div class="field"><label for="s-sul">Cadangan sulam awal</label><select class="input" id="s-sul" data-set="sulamDefault" data-type="num">' + sul + '</select></div><div class="field"><label for="s-bata">1 bata (m²)</label><input class="input" id="s-bata" data-set="bata" data-type="num" type="number" min="1" step="any" value="' + s.bata + '"></div></div><div class="field"><label for="s-tum">1 tumbak (m²)</label><input class="input" id="s-tum" data-set="tumbak" data-type="num" type="number" min="1" step="any" value="' + s.tumbak + '"></div></div>' +
+    '<div class="form-card"><h3>Logo</h3><div class="logo-prev">' + logoHTML() + '<span class="hint">' + (logoSrc ? 'Logo terpasang di navbar dan dashboard.' : 'Belum ada logo. Tanda bawaan dipakai sementara.') + '</span></div>' +
+      '<div class="field"><label for="logoFile">Unggah logo (PNG, JPG, atau SVG)</label><input class="input" id="logoFile" type="file" accept="image/*"></div>' +
+      '<div class="chips"><button class="btn btn-sm btn-ghost" data-act="logo-reset">Pakai tanda bawaan</button></div>' +
+      '<label class="opt" style="cursor:pointer"><input type="checkbox" id="s-wm" data-set="showWordmark" data-type="bool"' + (s.showWordmark ? ' checked' : '') + '><span><b>Tampilkan teks nama di samping logo</b><small>Matikan jika file logo sudah memuat tulisan MAJU JAYA TANI.</small></span></label></div>' +
+    '<div class="form-card"><h3>Keamanan</h3><div class="field"><label for="s-pin">PIN baru (4–8 angka)</label><input class="input" id="s-pin" type="password" inputmode="numeric" autocomplete="new-password"><div class="err" id="e-pin"></div></div><div><button class="btn btn-sm btn-primary" data-act="pin-save">Simpan PIN</button></div><p class="hint">' + (net.online ? 'PIN dicek di server, jadi hanya Anda yang bisa mengubah katalog.' : 'Mode lokal: PIN hanya menahan akses biasa di browser ini.') + '</p></div>' +
+    '<div class="form-card" style="margin-bottom:48px"><h3>Data contoh</h3><p class="hint">Mengembalikan katalog, tarif, dan pengaturan ke contoh awal. Draft pesanan tetap ada.</p><div class="chips">' +
+      (ui.confirmReset ? '<button class="btn btn-sm btn-danger" data-act="reset-yes">Ya, kembalikan</button><button class="btn btn-sm btn-ghost" data-act="reset-no">Batal</button>' : '<button class="btn btn-sm btn-ghost" data-act="reset">Kembalikan data contoh</button>') + '</div></div>';
+}
+var ORDER_ST = {draft:'Draft', diproses:'Diproses', selesai:'Selesai', batal:'Batal'};
+function panelOrders(){
+  var list = orderList().map(function(o){
+    var d = new Date(o.createdAt), when = isNaN(d) ? '' : d.toLocaleString('id-ID', {dateStyle:'medium', timeStyle:'short'});
+    var so = Object.keys(ORDER_ST).map(function(k){ return '<option value="' + k + '"' + (o.status === k ? ' selected' : '') + '>' + ORDER_ST[k] + '</option>'; }).join('');
+    var items = o.items.map(function(i){ return '<li>' + esc(i.name) + ' (' + esc(i.variant) + ') · ' + num(i.qty) + ' ' + esc(i.unit) + ' · ' + rp(i.qty * i.price) + '</li>'; }).join('');
+    var ph = String(o.customer.phone).replace(/\D/g, ''); if(ph.indexOf('0') === 0) ph = '62' + ph.slice(1);
+    return '<div class="ord"><div class="ord-h"><b>' + esc(o.id) + '</b><span class="hint">' + esc(when) + '</span></div>' +
+      '<div><b>' + esc(o.customer.name) + '</b> · ' + esc(o.customer.phone) + '<div class="hint">' + (o.delivery.method === 'pickup' ? 'Ambil sendiri' : 'Diantar · ' + esc(o.delivery.zone || '')) + (o.customer.address ? ' · ' + esc(o.customer.address) : '') + '</div>' + (o.customer.note ? '<div class="hint">Catatan: ' + esc(o.customer.note) + '</div>' : '') + '</div>' +
+      '<ul>' + items + '</ul><div class="ord-h"><b>Total ' + rp(o.total) + '</b><span class="chips"><select class="input" style="min-height:38px;width:auto" id="os-' + esc(o.id) + '" data-os="' + esc(o.id) + '" aria-label="Status pesanan">' + so + '</select><a class="btn btn-sm btn-ghost" href="https://wa.me/' + ph + '" target="_blank" rel="noopener noreferrer">Chat pembeli</a><button class="btn btn-sm btn-ghost" data-act="ord-del" data-id="' + esc(o.id) + '">Hapus</button></span></div></div>';
+  }).join('');
+  return '<div class="panel-h"><h2>Draft pesanan</h2>' + (net.online ? '<button class="btn btn-sm btn-ghost" data-act="orders-reload">Muat ulang</button>' : '') + '</div><p class="hint" style="margin-bottom:16px">' + (net.online ? 'Pesanan dari semua pembeli tercatat di sini saat mereka menekan tombol WhatsApp.' : 'Mode lokal: hanya pesanan dari browser ini.') + '</p><div class="alist">' + (list || '<p class="muted">Belum ada pesanan.</p>') + '</div>';
+}
+
+/* product modal */
+function openEdit(id){
+  var p = id ? byId(id) : {id:null, name:'', variant:'Satuan batang', cat:'cabai', unit:'batang', pack:null, price:0, hss:null, stock:null, status:'ready', desc:'', photo:''};
+  ui.edit = Object.assign({}, p); renderModal();
+}
+function renderModal(){
+  var m = $('#modal'); var p = ui.edit;
+  if(!p){ m.hidden = true; m.innerHTML = ''; return; }
+  var co = Object.keys(CATS).map(function(k){ return '<option value="' + k + '"' + (p.cat === k ? ' selected' : '') + '>' + CATS[k] + '</option>'; }).join('');
+  var so = Object.keys(STATUS).map(function(k){ return '<option value="' + k + '"' + (p.status === k ? ' selected' : '') + '>' + STATUS[k] + '</option>'; }).join('');
+  var uo = ['batang', 'tray', 'paket'].map(function(u){ return '<option value="' + u + '"' + (p.unit === u ? ' selected' : '') + '>' + u + '</option>'; }).join('');
+  m.hidden = false;
+  m.innerHTML = '<div class="modal"><form class="modal-card" id="pForm" role="dialog" aria-label="Produk"><div class="panel-h" style="margin:0"><h2 style="font-size:1.6rem">' + (p.id ? 'Edit produk' : 'Tambah produk') + '</h2><button type="button" class="x" data-act="modal-close" aria-label="Tutup">×</button></div>' +
+    '<div class="field"><label for="m-name">Nama bibit</label><input class="input" id="m-name" value="' + esc(p.name) + '" required></div>' +
+    '<div class="field"><label for="m-var">Varian</label><input class="input" id="m-var" value="' + esc(p.variant) + '" placeholder="Satuan batang"></div>' +
+    '<div class="row2"><div class="field"><label for="m-cat">Kategori</label><select class="input" id="m-cat">' + co + '</select></div><div class="field"><label for="m-unit">Satuan jual</label><select class="input" id="m-unit">' + uo + '</select></div></div>' +
+    '<div class="row2"><div class="field"><label for="m-price">Harga (Rp)</label><input class="input" id="m-price" type="number" inputmode="numeric" min="0" value="' + p.price + '"></div><div class="field"><label for="m-pack">Isi per satuan (batang)</label><input class="input" id="m-pack" type="number" inputmode="numeric" min="0" placeholder="kosong untuk satuan batang" value="' + (p.pack == null ? '' : p.pack) + '"></div></div>' +
+    '<div class="row2"><div class="field"><label for="m-hss">Umur semai (HSS)</label><input class="input" id="m-hss" type="number" inputmode="numeric" min="0" value="' + (p.hss == null ? '' : p.hss) + '"></div><div class="field"><label for="m-stock">Stok</label><input class="input" id="m-stock" type="number" inputmode="numeric" min="0" placeholder="kosong = tak dibatasi" value="' + (p.stock == null ? '' : p.stock) + '"></div></div>' +
+    '<div class="field"><label for="m-status">Status</label><select class="input" id="m-status">' + so + '</select></div>' +
+    '<div class="field"><label for="m-desc">Keterangan singkat</label><textarea class="input" id="m-desc">' + esc(p.desc) + '</textarea></div>' +
+    '<div class="field"><label for="m-photo">Foto produk</label><div class="logo-prev">' + (p.photo ? '<img class="logo-img" src="' + p.photo + '" alt="Pratinjau foto">' : sproutSmall().replace('<svg', '<svg class="logo-mark"')) + '<span class="hint">' + (p.photo ? 'Foto terpasang.' : 'Belum ada foto.') + '</span></div><input class="input" id="m-photo" type="file" accept="image/*">' + (p.photo ? '<button type="button" class="link-btn" data-act="photo-clear" style="justify-self:start">Hapus foto</button>' : '') + '</div>' +
+    '<div class="err" id="m-err"></div><div class="chips"><button class="btn btn-primary" type="submit">Simpan</button><button class="btn btn-ghost" type="button" data-act="modal-close">Batal</button></div></form></div>';
+}
+function saveEdit(){
+  var p = ui.edit; if(!p) return;
+  var name = $('#m-name').value.trim(), price = parseInt($('#m-price').value, 10);
+  if(!name){ $('#m-err').textContent = 'Nama bibit wajib diisi.'; return; }
+  if(!(price >= 0)){ $('#m-err').textContent = 'Harga harus berupa angka.'; return; }
+  var iv = function(id){ var v = $(id).value.trim(); return v === '' ? null : Math.max(0, parseInt(v, 10) || 0); };
+  var rec = {id:p.id || ('p-' + uid('')), name:name, variant:$('#m-var').value.trim(), cat:$('#m-cat').value, unit:$('#m-unit').value, pack:iv('#m-pack') || null, price:price, hss:iv('#m-hss'), stock:iv('#m-stock'), status:$('#m-status').value, desc:$('#m-desc').value.trim(), photo:p.photo || ''};
+  var i = db.products.map(function(x){ return x.id; }).indexOf(rec.id);
+  if(i >= 0) db.products[i] = rec; else db.products.push(rec);
+  save('products'); ui.edit = null; renderModal(); afterCatalogChange(); toast('Produk tersimpan');
+}
+function afterCatalogChange(){ renderHero(); renderCalc(); renderCatalog(); if(ui.cartOpen) renderCart(); if(ui.adminOpen && ui.adminAuth) refreshAdmin(); }
+function afterSettingsChange(){ renderHeader(); renderHero(); renderInfo(); renderFooter(); renderCalc(); if(ui.cartOpen) renderCart(); }
+
+/* ---------- Events ---------- */
+document.addEventListener('click', function(e){
+  var sc = e.target.closest('[data-scroll]');
+  if(sc){ e.preventDefault(); var t = $('#' + sc.getAttribute('data-scroll')); if(t) t.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'}); return; }
+  if(e.target.closest('#waBtn')){
+    var r = buildOrder();
+    if(Object.keys(r.errors).length){ e.preventDefault(); showErrors(r.errors); return; }
+    e.target.closest('#waBtn').href = r.href; saveDraft(r.order); sendOrder(r.order); showErrors({}); toast('Draft pesanan tersimpan. Lanjutkan di WhatsApp.');
+    return;
+  }
+  var a = e.target.closest('[data-act]'); if(!a) return;
+  var act = a.getAttribute('data-act'), id = a.getAttribute('data-id'), v = a.getAttribute('data-v');
+  switch(act){
+    case 'open-cart': ui.cartOpen = true; renderCart(); break;
+    case 'close-cart': ui.cartOpen = false; renderCart(); break;
+    case 'filter': ui.filter = v; renderCatalog(); break;
+    case 'cstep': var inp = $('#q-' + id); if(inp){ inp.value = Math.max(1, (parseInt(inp.value, 10) || 1) + parseInt(a.getAttribute('data-d'), 10)); } break;
+    case 'add': var q = $('#q-' + id); addToCart(id, q ? q.value : 1); break;
+    case 'sulam': calc.sulam = +v; $('#c-sulam').innerHTML = [0, 5, 10].map(function(x){ return '<button type="button" class="chip" data-act="sulam" data-v="' + x + '" aria-pressed="' + (calc.sulam === x) + '">+' + x + '%</button>'; }).join(''); updateCalcOut(); break;
+    case 'calc-add': var r2 = calcResult(); if(r2 && r2.p) addToCart(r2.p.id, r2.total); break;
+    case 'qty': var cur = db.cart.filter(function(c){ return c.id === id; })[0]; if(cur) setQty(id, cur.qty + parseInt(a.getAttribute('data-d'), 10)); break;
+    case 'rm': setQty(id, 0); break;
+    case 'open-admin': ui.adminOpen = true; renderAdmin(); break;
+    case 'close-admin': ui.adminOpen = false; renderAdmin(); break;
+    case 'lock-admin': net.pin = null; ui.remoteOrders = null; ui.adminAuth = false; ui.adminOpen = false; renderAdmin(); break;
+    case 'tab': if(v === 'pesanan') loadOrders(); ui.tab = v; ui.confirmDel = null; ui.confirmReset = false; refreshAdmin(); break;
+    case 'add-product': openEdit(null); break;
+    case 'edit': openEdit(id); break;
+    case 'modal-close': ui.edit = null; renderModal(); break;
+    case 'photo-clear': ui.edit.photo = ''; collectModal(); renderModal(); break;
+    case 'del': ui.confirmDel = id; refreshAdmin(); break;
+    case 'del-no': ui.confirmDel = null; refreshAdmin(); break;
+    case 'del-yes': db.products = db.products.filter(function(p){ return p.id !== id; }); db.cart = db.cart.filter(function(c){ return c.id !== id; }); ui.confirmDel = null; save('products'); save('cart'); renderHeader(); afterCatalogChange(); toast('Produk dihapus'); break;
+    case 'zone-add': db.settings.zones.push({id:uid('z'), name:'Area baru', fee:0}); save('settings'); refreshAdmin(); break;
+    case 'zone-del': db.settings.zones = db.settings.zones.filter(function(z){ return z.id !== id; }); save('settings'); afterSettingsChange(); refreshAdmin(); break;
+    case 'logo-reset': db.logo = null; try{ localStorage.removeItem(KEYS.logo); }catch(x){} pushRemote(); afterSettingsChange(); refreshAdmin(); toast('Logo bawaan dipakai'); break;
+    case 'pin-save': var pv = $('#s-pin').value.trim(); if(!/^\d{4,8}$/.test(pv)){ $('#e-pin').textContent = 'PIN harus 4–8 angka.'; break; } changePin(pv); break;
+    case 'reset': ui.confirmReset = true; refreshAdmin(); break;
+    case 'reset-no': ui.confirmReset = false; refreshAdmin(); break;
+    case 'reset-yes': db.products = seedProducts(); var keepPin = db.settings.pin; db.settings = Object.assign({}, DEFAULT_SETTINGS, {pin:keepPin}); db.cart = []; ui.confirmReset = false; save('products'); save('settings'); save('cart'); calc.sulam = db.settings.sulamDefault; renderHeader(); afterSettingsChange(); afterCatalogChange(); toast('Data contoh dikembalikan'); break;
+    case 'ord-del':
+      if(net.online){ ui.remoteOrders = (ui.remoteOrders || []).filter(function(o){ return o.id !== id; }); api({action:'order-del', pin:net.pin, id:id}).catch(function(){ toast('Tidak bisa terhubung ke server.'); }); }
+      else { db.orders = db.orders.filter(function(o){ return o.id !== id; }); save('orders'); }
+      refreshAdmin(); break;
+    case 'diag':
+      var dOut = $('#diagOut'); if(dOut) dOut.textContent = 'Memeriksa…';
+      fetch('/api/store?diag=1', {cache:'no-store'}).then(function(r){
+        if(r.status === 404) return 'File api/store.js tidak ada di situs. Pastikan folder api berisi store.js lalu deploy ulang.';
+        return r.json().then(function(j){
+          if(j && j.ready) return 'Server dan database terbaca (' + j.url + '). Muat ulang halaman dengan Ctrl+F5, lalu masuk admin lagi.';
+          if(j && j.api === 'ok') return 'File api sudah jalan, tetapi database belum terhubung ke proyek. Buka Vercel > Storage, hubungkan database, lalu Redeploy.';
+          return 'Server menjawab tidak seperti biasa (kode ' + r.status + ').';
+        });
+      }).catch(function(){ return 'Tidak bisa menghubungi server.'; }).then(function(m){ var o = $('#diagOut'); if(o) o.textContent = m; });
+      break;
+    case 'orders-reload': loadOrders().then(function(){ toast('Daftar pesanan dimuat ulang'); }); break;
+  }
+});
+
+function collectModal(){
+  var p = ui.edit; if(!p || !$('#m-name')) return;
+  p.name = $('#m-name').value; p.variant = $('#m-var').value; p.cat = $('#m-cat').value; p.unit = $('#m-unit').value;
+  p.price = parseInt($('#m-price').value, 10) || 0; p.pack = parseInt($('#m-pack').value, 10) || null;
+  p.hss = $('#m-hss').value === '' ? null : parseInt($('#m-hss').value, 10); p.stock = $('#m-stock').value === '' ? null : parseInt($('#m-stock').value, 10);
+  p.status = $('#m-status').value; p.desc = $('#m-desc').value;
+}
+
+document.addEventListener('submit', function(e){
+  if(e.target.id === 'pinForm'){
+    e.preventDefault();
+    adminLogin($('#pin').value);
+    
+  } else if(e.target.id === 'pForm'){ e.preventDefault(); saveEdit(); }
+});
+
+document.addEventListener('input', function(e){
+  var t = e.target;
+  if(t.id === 'c-area'){ calc.area = t.value; updateCalcOut(); }
+  else if(t.id === 'c-cx'){ calc.cx = t.value; updateCalcOut(); }
+  else if(t.id === 'c-cy'){ calc.cy = t.value; updateCalcOut(); }
+  else if(t.hasAttribute('data-f')){ ui.form[t.getAttribute('data-f')] = t.value; t.classList.remove('invalid'); var er = $('#e-' + t.getAttribute('data-f')); if(er) er.textContent = ''; updateWaLink(); }
+});
+
+document.addEventListener('change', function(e){
+  var t = e.target;
+  if(t.id === 'c-unit'){ calc.unit = t.value; updateCalcOut(); }
+  else if(t.id === 'c-spacing'){ calc.spacing = t.value; $('#c-custom').hidden = t.value !== 'custom'; updateCalcOut(); }
+  else if(t.id === 'c-prod'){ calc.pid = t.value; updateCalcOut(); }
+  else if(t.name === 'delivery'){ ui.delivery = t.value; ui.pendingId = null; renderCart(); }
+  else if(t.id === 'f-zone'){ ui.zoneId = t.value; ui.pendingId = null; renderCart(); }
+  else if(t.hasAttribute('data-qty')){ setQty(t.getAttribute('data-qty'), t.value); }
+  else if(t.hasAttribute('data-pf')){
+    var p = byId(t.getAttribute('data-id')); if(!p) return; var k = t.getAttribute('data-pf');
+    if(k === 'status') p.status = t.value;
+    else if(k === 'price') p.price = Math.max(0, parseInt(t.value, 10) || 0);
+    else p[k] = t.value === '' ? null : Math.max(0, parseInt(t.value, 10) || 0);
+    save('products'); afterCatalogChange(); toast('Tersimpan');
+  }
+  else if(t.hasAttribute('data-set')){
+    var key = t.getAttribute('data-set'), ty = t.getAttribute('data-type');
+    db.settings[key] = ty === 'bool' ? t.checked : (ty === 'num' ? (parseFloat(t.value) || 0) : t.value);
+    if(key === 'sulamDefault') calc.sulam = db.settings.sulamDefault;
+    save('settings'); afterSettingsChange(); toast('Tersimpan');
+  }
+  else if(t.hasAttribute('data-zf')){
+    var z = db.settings.zones.filter(function(x){ return x.id === t.getAttribute('data-id'); })[0]; if(!z) return;
+    if(t.getAttribute('data-zf') === 'fee') z.fee = Math.max(0, parseInt(t.value, 10) || 0); else z.name = t.value;
+    save('settings'); afterSettingsChange(); toast('Tersimpan');
+  }
+  else if(t.hasAttribute('data-os')){
+    var oid = t.getAttribute('data-os'), o = orderList().filter(function(x){ return x.id === oid; })[0];
+    if(o){
+      o.status = t.value;
+      if(net.online){ api({action:'order-status', pin:net.pin, id:oid, status:t.value}).then(function(j){ toast(j.ok ? 'Status diperbarui' : 'Gagal memperbarui status'); }).catch(function(){ toast('Tidak bisa terhubung ke server.'); }); }
+      else { save('orders'); toast('Status diperbarui'); }
+    }
+  }
+  else if(t.id === 'logoFile' && t.files && t.files[0]){
+    readFile(t.files[0], 512, 'image/png').then(function(url){
+      db.logo = url; if(!save('logo')) toast('Logo terpasang, tapi penyimpanan browser penuh.'); else toast('Logo diperbarui');
+      afterSettingsChange(); refreshAdmin();
+    }).catch(function(){ toast('File logo tidak bisa dibaca. Coba PNG atau JPG.'); });
+  }
+  else if(t.id === 'm-photo' && t.files && t.files[0]){
+    collectModal();
+    readFile(t.files[0], 640, 'image/jpeg', 0.82).then(function(url){ ui.edit.photo = url; renderModal(); }).catch(function(){ $('#m-err').textContent = 'Foto tidak bisa dibaca. Coba JPG atau PNG.'; });
+  }
+});
+
+document.addEventListener('keydown', function(e){
+  if(e.key !== 'Escape') return;
+  if(ui.edit){ ui.edit = null; renderModal(); }
+  else if(ui.cartOpen){ ui.cartOpen = false; renderCart(); }
+  else if(ui.adminOpen){ ui.adminOpen = false; renderAdmin(); }
+});
+
+/* ---------- Boot ---------- */
+function renderAll(){ renderHeader(); renderHero(); renderCalc(); renderCatalog(); renderInfo(); renderFooter(); }
+function sig(){ return JSON.stringify([db.products, db.settings, db.logo]); }
+var lastSig = '';
+$('#hero').innerHTML = '<div class="wrap" style="padding-block:80px"><p class="muted">Memuat toko…</p></div>';
+withTimeout(api(), 6000).then(function(j){
+  if(j && j.status === 200){ net.online = true; net.initialized = !!j.initialized; if(j.initialized) applyRemote(j); }
+  else net.reason = (j && j.status === 404) ? 'api' : (j && j.status === 503) ? 'db' : 'err';
+}).catch(function(){ net.reason = 'net'; }).then(function(){ calc.sulam = db.settings.sulamDefault; renderAll(); lastSig = sig(); });
+document.addEventListener('visibilitychange', function(){
+  if(document.visibilityState !== 'visible' || !net.online || ui.adminOpen || ui.edit) return;
+  api().then(function(j){
+    if(j && j.status === 200 && j.initialized){
+      applyRemote(j); var n = sig();
+      if(n !== lastSig){ lastSig = n; renderAll(); if(ui.cartOpen) renderCart(); }
+    }
+  }).catch(function(){});
+});
+})();
+</script>
+</body>
+</html>
